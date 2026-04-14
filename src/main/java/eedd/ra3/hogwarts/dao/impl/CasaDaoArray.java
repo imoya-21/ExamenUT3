@@ -65,13 +65,11 @@ public class CasaDaoArray implements ICasaDAO {
 
     @Override
     public List<Casa> obtenerCasaPorNombre(String nombre) {
-        List<Casa> listaCasasNombre= null;
+
+        List<Casa> listaCasasNombre = new ArrayList<>();
 
         for (Casa casa : listaCasas) {
-            if (casa.getNombre().equals(nombre)) {
-                if (listaCasasNombre == null) {
-                    listaCasasNombre = new ArrayList<>();
-                }
+            if (casa.getNombre().equalsIgnoreCase(nombre)) {
                 listaCasasNombre.add(casa);
             }
         }
